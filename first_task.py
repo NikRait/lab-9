@@ -1,19 +1,19 @@
 """Задание 1. Подсчёт частоты слов в тексте."""
 
-text = "Python это круто. Python прост. Python мощен!"
+text = "I dunno what to write here, so I will leave this"
 
-# Очистка и разбиение
-words = text.lower().replace(".", "").split()
+# Нижний регистр объединяет «Python» и «python».
+words = text.lower().replace(",", "").split()
 
-# Через словарь (Dict Comprehension)
+# set оставляет уникальные слова, count считает их вхождения.
 word_freq = {word: words.count(word) for word in set(words)}
 
-# Или через обычный цикл
+# Тот же подсчёт через цикл:
 # word_freq = {}
 # for word in words:
 #     word_freq[word] = word_freq.get(word, 0) + 1
 
-# Поиск максимума
+# max сравнивает слова по частоте.
 most_common = max(word_freq, key=word_freq.get)
 
 print(f"Словарь частот: {word_freq}")
